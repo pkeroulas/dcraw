@@ -7845,6 +7845,8 @@ void CLASS adobe_coeff (const char *make, const char *model)
 	{ 10901,-4095,-1074,-1141,9208,2293,-62,1417,5158 } },
     { "Olympus XZ-2", 0, 0,
 	{ 9777,-3483,-925,-2886,11297,1800,-602,1663,5134 } },
+    { "OM System OM-5MarkII", 0, 0,
+	{ 12008,-5230,-1123,-2265,10496,204669,734,4938 } },
     { "OmniVision", 0, 0,		/* DJC */
 	{ 12782,-4059,-379,-478,9066,1413,1340,1513,5176 } },
     { "Pentax *ist DL2", 0, 0,
@@ -8621,8 +8623,8 @@ void CLASS identify()
   static const char *corp[] =
     { "AgfaPhoto", "Canon", "Casio", "Epson", "Fujifilm",
       "Mamiya", "Minolta", "Motorola", "Kodak", "Konica", "Leica",
-      "Nikon", "Nokia", "Olympus", "Ricoh", "Pentax", "Phase One",
-      "Samsung", "Sigma", "Sinar", "Sony", "YI" };
+      "Nikon", "Nokia", "Olympus", "OM System", "Ricoh", "Pentax",
+      "Phase One", "Samsung", "Sigma", "Sinar", "Sony", "YI" };
   char head[32], *cp;
   int hlen, flen, fsize, zero_fsize=1, i, c;
   struct jhead jh;
@@ -9409,6 +9411,13 @@ konica_400z:
     } else if (!strcmp(model,"TG-5")) {
       width -= 6;
     }
+  } else if (!strcmp(make,"OM System")) {
+    height = 3912;
+    width  = 5240;
+    // NO CLUE
+    //filters = 0x61616161;
+    //data_offset = 0x1a00;
+    //load_raw = &CLASS packed_load_raw;
   } else if (!strcmp(model,"N Digital")) {
     height = 2047;
     width  = 3072;
